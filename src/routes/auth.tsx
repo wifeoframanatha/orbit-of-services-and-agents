@@ -10,12 +10,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { APP_NAME, LogoMark } from "@/components/app/Logo";
 import { cn } from "@/lib/utils";
 
-type Mode = "signin" | "signup" | "vendor";
+type Mode = "signin" | "signup" | "vendor" | "admin";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { mode?: Mode } => {
     const m = s["mode"];
-    return m === "signup" || m === "vendor" || m === "signin" ? { mode: m } : {};
+    return m === "signup" || m === "vendor" || m === "signin" || m === "admin" ? { mode: m } : {};
   },
   head: () => ({
     meta: [
@@ -46,9 +46,20 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     try {
-      if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (mode === "signin" || mode === "admin") {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        if (mode === "admin") {
+          const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id);
+          let isAdmin = (roles ?? []).some((r) => r.role === "admin");
+          if (!isAdmin) {
+            const { data: exists } = await supabase.rpc("admin_exists");
+            if (exists === false) isAdmin = !!(await supabase.rpc("claim_first_admin")).data;
+          }
+          if (!isAdmin) { await supabase.auth.signOut(); throw new Error("This account does not have admin access."); }
+          navigate({ to: "/admin" });
+          return;
+        }
         navigate({ to: "/dashboard" });
       } else {
         const { data, error } = await supabase.auth.signUp({
@@ -92,17 +103,17 @@ function AuthPage() {
       <div className="flex items-center justify-center bg-card p-6">
         <div className="w-full max-w-sm">
           <div className="mb-6 flex items-center gap-2 lg:hidden"><LogoMark /><span className="font-semibold">{APP_NAME}</span></div>
-          <h1 className="text-xl font-semibold tracking-tight">{mode === "signin" ? "Sign in" : mode === "vendor" ? "Join as a professional" : "Create a client account"}</h1>
-          <p className="mt-1 text-[13px] text-muted-foreground">{mode === "signin" ? "Welcome back. Enter your details to continue." : "It takes less than a minute."}</p>
-          <div className="mt-5 grid grid-cols-3 rounded-md border bg-muted p-0.5 text-[12.5px]">
-            {(["signin", "signup", "vendor"] as const).map((m) => (
+          <h1 className="text-xl font-semibold tracking-tight">{mode === "signin" ? "Sign in" : mode === "admin" ? "Admin sign in" : mode === "vendor" ? "Join as a professional" : "Create a client account"}</h1>
+          <p className="mt-1 text-[13px] text-muted-foreground">{mode === "admin" ? "Manage client requests and assign them to professionals." : mode === "signin" ? "Welcome back. Enter your details to continue." : "It takes less than a minute."}</p>
+          <div className="mt-5 grid grid-cols-4 rounded-md border bg-muted p-0.5 text-[12.5px]">
+            {(["signin", "signup", "vendor", "admin"] as const).map((m) => (
               <button key={m} type="button" onClick={() => setMode(m)} className={cn("rounded px-2 py-1.5 font-medium text-muted-foreground", mode === m && "bg-card text-foreground shadow-panel")}>
-                {m === "signin" ? "Sign in" : m === "signup" ? "Client" : "Professional"}
+                {m === "signin" ? "Sign in" : m === "signup" ? "Client" : m === "vendor" ? "Professional" : "Admin"}
               </button>
             ))}
           </div>
           <form onSubmit={submit} className="mt-4 space-y-3">
-            {mode !== "signin" && (
+            {(mode === "signup" || mode === "vendor") && (
               <div className="space-y-1"><Label htmlFor="name">Full name</Label><Input id="name" required value={name} onChange={(e) => setName(e.target.value)} /></div>
             )}
             {mode === "vendor" && (
@@ -115,8 +126,8 @@ function AuthPage() {
               </div>
             )}
             <div className="space-y-1"><Label htmlFor="email">Work email</Label><Input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
-            <div className="space-y-1"><Label htmlFor="password">Password</Label><Input id="password" type="password" required minLength={8} autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
-            <Button type="submit" className="w-full" disabled={busy}>{busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}</Button>
+            <div className="space-y-1"><Label htmlFor="password">Password</Label><Input id="password" type="password" required minLength={8} autoComplete={mode === "signin" || mode === "admin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+            <Button type="submit" className="w-full" disabled={busy}>{busy ? "Please wait…" : mode === "signin" || mode === "admin" ? "Sign in" : "Create account"}</Button>
           </form>
           <div className="my-4 flex items-center gap-2 text-[11.5px] text-muted-foreground"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
           <Button variant="outline" className="w-full" onClick={google}>
