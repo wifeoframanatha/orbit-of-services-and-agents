@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Backend is Lovable Cloud; schema lives in drizzle/migrations applied via the migration tool. Why: migrated from a code archive, keep one schema source.
+- Roles are in public.user_roles checked with has_role(); state changes go through security-definer RPCs. Why: prevents privilege escalation.
