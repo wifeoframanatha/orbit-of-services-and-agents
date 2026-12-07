@@ -4,7 +4,7 @@
  {"capability":"storage bucket","source":"documents bucket + policies","outcome":"migrate","status":"verified","next_action":"none"},
  {"capability":"records","source":"no export attached","outcome":"migrate","status":"pending","next_action":"user supplies CSV/JSON exports of app tables"},
  {"capability":"auth identities","source":"Supabase Auth, no user export","outcome":"migrate","status":"pending","next_action":"user supplies user export (ids, emails)"},
- {"capability":"auth","source":"email/password + Google","outcome":"migrate","status":"pending","next_action":"verify sign-up in preview"},
+ {"capability":"auth","source":"email/password + Google","outcome":"migrate","status":"pending","next_action":"providers enabled; verify sign-up in preview"},
  {"capability":"file bytes","source":"documents storage","outcome":"migrate","status":"pending","next_action":"supply files if any existed"},
- {"capability":"AI","source":"Lovable AI gateway","outcome":"preserve","status":"pending","next_action":"verify"}
+ {"capability":"AI","source":"Lovable AI gateway","outcome":"preserve","status":"pending","next_action":"key present; verify an agent run as admin"}
 ]
