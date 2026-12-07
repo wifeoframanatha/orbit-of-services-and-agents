@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { vendorCompanyNames } from "@/lib/request-company-names";
 import { useMe } from "@/hooks/use-auth";
 import { runAgent } from "@/lib/ai.functions";
 import { Button } from "@/components/ui/button";
@@ -39,11 +40,14 @@ export function RequestDetail({ id, role }: { id: string; role: AppRole }) {
   const { data, isLoading } = useQuery({
     queryKey: key,
     queryFn: async () => {
-      const { data: r, error } = await supabase.from("service_requests")
+      const { data: request, error } = await supabase.from("service_requests")
         .select("*, services(name, required_documents, base_price), companies(legal_name), vendors(full_name, category)")
         .eq("id", id).maybeSingle();
       if (error) throw error;
-      if (!r) return null;
+      if (!request) return null;
+      const names = role === "vendor" ? await vendorCompanyNames() : new Map<string, string>();
+      const name = request.company_id ? names.get(request.company_id) : undefined;
+      const r = { ...request, companies: request.companies ?? (name ? { legal_name: name } : null) };
       const [docs, msgs, hist, quotes, invs] = await Promise.all([
         supabase.from("documents").select("*").eq("request_id", id).order("created_at", { ascending: false }),
         supabase.from("request_messages").select("*").eq("request_id", id).order("created_at"),
@@ -65,7 +69,7 @@ export function RequestDetail({ id, role }: { id: string; role: AppRole }) {
   if (!data) return <div><PageHeader title="Request not found" /><Empty title="This request doesn't exist or you don't have access to it." /></div>;
   const { r, docs, msgs, hist, quotes, invs } = data;
   const sla = slaState(r.sla_due, r.status);
-  const back = role === "admin" ? "/admin/requests" : role === "vendor" ? "/vendor/tasks" : "/client/requests";
+  const back = role === "admin" ? "/admin/requests" : role === "vendor" ? (r.status === "assigned" ? "/vendor/firm" : "/vendor/tasks") : "/client/requests";
 
   return (
     <div>
@@ -175,7 +179,7 @@ function VendorActions({ r, act }: { r: Req; act: Act }) {
     <Panel title="Task actions">
       <div className="grid gap-2 text-[13px]">
         {r.status === "assigned" && <>
-          <Button size="sm" onClick={() => set("accepted")}>Accept task</Button>
+          <Button size="sm" onClick={() => set("accepted")}>Activate request</Button>
           <Button size="sm" variant="outline" onClick={() => { const reason = prompt("Reason for declining?") ?? ""; act(() => supabase.rpc("vendor_decline_task", { _request: r.id, _reason: reason })); }}>Decline</Button>
         </>}
         {r.status === "accepted" && <Button size="sm" onClick={() => set("in_progress")}>Start work</Button>}

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -9,7 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { fmtDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/ai")({
-  head: () => ({ meta: [{ title: "AI control centre — Company Manager" }] }),
+  head: () => pageMeta("AI control centre", "AI control centre in the Company Manager operations console for professional service delivery."),
   component: Page,
 });
 

@@ -6,10 +6,12 @@ import { PageHeader, Panel, Stat } from "@/components/app/common";
 import { ClaimAdmin } from "@/components/app/ClaimAdmin";
 import { RequestsTable, useRequests } from "@/components/app/RequestsTable";
 import { Button } from "@/components/ui/button";
-import { ACTIVE_TASK_STATUSES, money } from "@/lib/format";
+import { money } from "@/lib/format";
+import { isActiveAssignment } from "@/lib/vendor-requests";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/_authenticated/vendor/")({
-  head: () => ({ meta: [{ title: "Professional dashboard — Company Manager" }] }),
+  head: () => pageMeta("Professional dashboard", "Your incoming firm requests, active assignments and professional earnings."),
   component: Page,
 });
 
@@ -22,7 +24,7 @@ function Page() {
       return { me: me.data, earned: (p.data ?? []).reduce((s, x) => s + Number(x.net_amount), 0) };
     },
   });
-  const active = rows.filter((r) => ACTIVE_TASK_STATUSES.includes(r.status));
+  const active = rows.filter((r) => isActiveAssignment(r.status));
   return (
     <div>
       <PageHeader title="Dashboard" description="Your assignments and earnings." />
@@ -35,11 +37,11 @@ function Page() {
           </div>
         )}
         <div className="grid gap-3 sm:grid-cols-3">
-          <Stat label="New offers" value={rows.filter((r) => r.status === "assigned").length} icon={<Inbox className="size-4" />} />
+          <Link to="/vendor/firm"><Stat label="Incoming firm requests" value={rows.filter((r) => r.status === "assigned").length} icon={<Inbox className="size-4" />} /></Link>
           <Stat label="Active tasks" value={active.length} tone="info" icon={<BriefcaseBusiness className="size-4" />} />
           <Stat label="Total earnings" value={money(v?.earned ?? 0)} tone="success" icon={<Coins className="size-4" />} />
         </div>
-        <Panel title="Active work" bodyClassName="p-0"><RequestsTable role="vendor" rows={rows} /></Panel>
+        <Panel title="Active work" bodyClassName="p-0"><RequestsTable role="vendor" rows={active} showViews={false} /></Panel>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,7 +7,7 @@ import { DataTable } from "@/components/app/DataTable";
 import { fmtDate, money } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/vendor/earnings")({
-  head: () => ({ meta: [{ title: "Earnings — Company Manager" }] }),
+  head: () => pageMeta("Earnings", "Earnings in the Company Manager delivery workspace for professional service delivery."),
   component: Page,
 });
 

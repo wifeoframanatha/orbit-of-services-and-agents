@@ -913,6 +913,13 @@ export type Database = {
         Args: { _reason: string; _request: string }
         Returns: undefined
       }
+      vendor_request_company_names: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          company_id: string
+          legal_name: string
+        }[]
+      }
       vendor_update_task: {
         Args: {
           _progress: number

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -9,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({
-  head: () => ({ meta: [{ title: "Settings — Company Manager" }] }),
+  head: () => pageMeta("Settings", "Settings in the Company Manager operations console for professional service delivery."),
   component: Page,
 });
 

@@ -30,5 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Vendor Firm and Assignments share status predicates and request views; activation uses the existing vendor RPC so database ownership checks remain authoritative.
+- Vendor company labels use a name-only RPC restricted to their assigned requests; never widen company-profile access just to populate request cards.
+- Leaf-page metadata uses a shared builder for consistent social descriptions while preserving distinct page titles.
 - Backend is Lovable Cloud; schema lives in drizzle/migrations applied via the migration tool. Why: migrated from a code archive, keep one schema source.
 - Roles are in public.user_roles checked with has_role(); state changes go through security-definer RPCs. Why: prevents privilege escalation.

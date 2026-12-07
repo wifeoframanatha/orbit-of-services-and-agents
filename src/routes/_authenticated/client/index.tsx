@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ClipboardList, Receipt, CheckCircle2 } from "lucide-react";
@@ -9,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { OPEN_STATUSES, money } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/client/")({
-  head: () => ({ meta: [{ title: "Client dashboard — Company Manager" }] }),
+  head: () => pageMeta("Client dashboard", "Client dashboard in the Company Manager client portal for professional service delivery."),
   component: Page,
 });
 

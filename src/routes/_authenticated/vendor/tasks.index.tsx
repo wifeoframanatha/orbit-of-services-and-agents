@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHeader, Loading } from "@/components/app/common";
-import { RequestsTable, useRequests } from "@/components/app/RequestsTable";
+import { PageHeader } from "@/components/app/common";
+import { VendorRequests } from "@/components/app/VendorRequests";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/_authenticated/vendor/tasks/")({
-  head: () => ({ meta: [{ title: "Assignments — Company Manager" }] }),
+  head: () => pageMeta("Assignments", "Accepted client requirements, company details, selected services and delivery progress."),
   component: Page,
 });
 
 function Page() {
-  const { data, isLoading } = useRequests();
   return (
     <div>
-      <PageHeader title="Assignments" description="Tasks assigned to you by the operations team." />
-      <div className="p-4 sm:p-6">{isLoading ? <Loading /> : <RequestsTable role="vendor" rows={data ?? []} />}</div>
+      <PageHeader title="Assignments" />
+      <div className="p-4 sm:p-6"><VendorRequests mode="assignments" /></div>
     </div>
   );
 }

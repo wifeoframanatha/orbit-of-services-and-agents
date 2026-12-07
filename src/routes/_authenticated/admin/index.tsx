@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, ClipboardList, Users, Wallet } from "lucide-react";
@@ -7,7 +8,7 @@ import { RequestsTable, useRequests } from "@/components/app/RequestsTable";
 import { OPEN_STATUSES, isOverdue, money } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
-  head: () => ({ meta: [{ title: "Operations dashboard — Company Manager" }] }),
+  head: () => pageMeta("Operations dashboard", "Operations dashboard in the Company Manager operations console for professional service delivery."),
   component: Page,
 });
 

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -11,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { money } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/services")({
-  head: () => ({ meta: [{ title: "Service catalogue — Company Manager" }] }),
+  head: () => pageMeta("Service catalogue", "Service catalogue in the Company Manager operations console for professional service delivery."),
   component: Page,
 });
 

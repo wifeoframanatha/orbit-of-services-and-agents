@@ -1,10 +1,11 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader, Pill } from "@/components/app/common";
 import { useRequests } from "@/components/app/RequestsTable";
 import { STATUS_LABEL, slaState, type RequestStatus } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/tasks")({
-  head: () => ({ meta: [{ title: "Task board — Company Manager" }] }),
+  head: () => pageMeta("Task board", "Task board in the Company Manager operations console for professional service delivery."),
   component: Page,
 });
 

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -10,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { PageHeader, Panel, Pill } from "@/components/app/common";
 
 export const Route = createFileRoute("/_authenticated/profile")({
-  head: () => ({ meta: [{ title: "My profile — Company Manager" }] }),
+  head: () => pageMeta("My profile", "My profile in the Company Manager account for professional service delivery."),
   component: ProfilePage,
 });
 

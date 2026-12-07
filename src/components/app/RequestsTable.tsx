@@ -1,4 +1,8 @@
 import { useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
+import { Eye } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { vendorCompanyNames } from "@/lib/request-company-names";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { DataTable } from "./DataTable";
@@ -9,18 +13,21 @@ import { ACTIVE_TASK_STATUSES, OPEN_STATUSES, STATUS_LABEL, STATUS_ORDER, fmtDat
 export const requestsQuery = {
   queryKey: ["requests"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("service_requests")
-      .select("id, ref_code, task_code, title, status, priority, urgency, sla_due, progress, created_at, client_id, assigned_vendor_id, vendor_fee, services(name), companies(legal_name), vendors(full_name)")
-      .is("deleted_at", null).order("created_at", { ascending: false }).limit(1000);
+    const [{ data, error }, names] = await Promise.all([supabase.from("service_requests")
+      .select("id, ref_code, task_code, title, status, priority, urgency, sla_due, progress, created_at, client_id, company_id, assigned_vendor_id, vendor_fee, services(name), companies(legal_name), vendors(full_name)")
+      .is("deleted_at", null).order("created_at", { ascending: false }).limit(1000), vendorCompanyNames()]);
     if (error) throw error;
-    return data ?? [];
+    return (data ?? []).map((r) => {
+      const name = r.company_id ? names.get(r.company_id) : undefined;
+      return { ...r, companies: r.companies ?? (name ? { legal_name: name } : null) };
+    });
   },
 };
 
 export function useRequests() { return useQuery(requestsQuery); }
 export type RequestRow = NonNullable<ReturnType<typeof useRequests>["data"]>[number];
 
-export function RequestsTable({ role, rows }: { role: AppRole; rows: RequestRow[] }) {
+export function RequestsTable({ role, rows, showViews = true }: { role: AppRole; rows: RequestRow[]; showViews?: boolean }) {
   const navigate = useNavigate();
   const views = role === "vendor"
     ? [
@@ -40,7 +47,7 @@ export function RequestsTable({ role, rows }: { role: AppRole; rows: RequestRow[
       rows={rows}
       getId={(r) => r.id}
       exportName="requests"
-      views={views}
+      {...(showViews ? { views } : {})}
       filters={[{ key: "status", label: "Status", options: STATUS_ORDER.map((s) => ({ value: s, label: STATUS_LABEL[s] })), get: (r) => r.status }]}
       onRowClick={(r) => navigate({ to: requestPath(role), params: { id: r.id } })}
       emptyText={role === "client" ? "No requests yet. Create one from “New request”." : "Nothing here yet."}
@@ -54,6 +61,7 @@ export function RequestsTable({ role, rows }: { role: AppRole; rows: RequestRow[
         ] : []),
         { key: "status", header: "Status", cell: (r) => <StatusPill status={r.status} />, sort: (r) => STATUS_ORDER.indexOf(r.status) },
         { key: "due", header: "Due", cell: (r) => { const s = slaState(r.sla_due, r.status); return <span className="flex items-center gap-1">{fmtDate(r.sla_due)} {r.sla_due && <Pill tone={s.tone}>{s.label}</Pill>}</span>; }, sort: (r) => r.sla_due ?? "9999" },
+        ...(role === "vendor" ? [{ key: "view", header: "View", cell: (r: RequestRow) => <Button asChild size="sm" variant="outline"><Link to="/vendor/tasks/$id" params={{ id: r.id }} onClick={(e) => e.stopPropagation()}><Eye className="size-3.5" />View</Link></Button> }] : []),
       ]}
     />
   );

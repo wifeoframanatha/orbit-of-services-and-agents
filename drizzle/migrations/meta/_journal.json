@@ -22,6 +22,13 @@
       "when": 1796626069302,
       "tag": "0002_apply_imported_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796636630693,
+      "tag": "0003_vendor_request_company_names",
+      "breakpoints": true
     }
   ]
 }

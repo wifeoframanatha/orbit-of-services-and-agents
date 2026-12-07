@@ -1,9 +1,10 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader, Loading } from "@/components/app/common";
 import { RequestsTable, useRequests } from "@/components/app/RequestsTable";
 
 export const Route = createFileRoute("/_authenticated/admin/requests/")({
-  head: () => ({ meta: [{ title: "Service requests — Company Manager" }] }),
+  head: () => pageMeta("Service requests", "Service requests in the Company Manager operations console for professional service delivery."),
   component: Page,
 });
 

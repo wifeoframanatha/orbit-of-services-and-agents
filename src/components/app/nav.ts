@@ -51,7 +51,7 @@ export const WORKSPACES: Workspace[] = [
     role: "vendor", label: "Delivery Workspace", base: "/vendor",
     groups: [
       { label: "Overview", items: [{ label: "Dashboard", to: "/vendor", icon: LayoutDashboard, exact: true }] },
-      { label: "Work", items: [{ label: "Assignments", to: "/vendor/tasks", icon: BriefcaseBusiness }] },
+      { label: "Work", items: [{ label: "Firm", to: "/vendor/firm", icon: Building2 }, { label: "Assignments", to: "/vendor/tasks", icon: BriefcaseBusiness }] },
       { label: "Account", items: [
         { label: "Profile & credentials", to: "/vendor/profile", icon: UserCog },
         { label: "Earnings", to: "/vendor/earnings", icon: Coins },

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -9,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { fmtDate } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/vendors")({
-  head: () => ({ meta: [{ title: "Professionals — Company Manager" }] }),
+  head: () => pageMeta("Professionals", "Professionals in the Company Manager operations console for professional service delivery."),
   component: Page,
 });
 

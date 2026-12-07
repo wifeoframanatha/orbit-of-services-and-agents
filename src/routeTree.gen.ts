@@ -34,6 +34,7 @@ import { Route as AuthenticatedClientInvoicesRouteImport } from './routes/_authe
 import { Route as AuthenticatedClientNewRouteImport } from './routes/_authenticated/client/new'
 import { Route as AuthenticatedVendorIndexRouteImport } from './routes/_authenticated/vendor/index'
 import { Route as AuthenticatedVendorEarningsRouteImport } from './routes/_authenticated/vendor/earnings'
+import { Route as AuthenticatedVendorFirmRouteImport } from './routes/_authenticated/vendor/firm'
 import { Route as AuthenticatedVendorProfileRouteImport } from './routes/_authenticated/vendor/profile'
 import { Route as AuthenticatedAdminRequestsIndexRouteImport } from './routes/_authenticated/admin/requests.index'
 import { Route as AuthenticatedAdminRequestsIdRouteImport } from './routes/_authenticated/admin/requests.$id'
@@ -180,6 +181,11 @@ const AuthenticatedVendorEarningsRoute =
     path: '/earnings',
     getParentRoute: () => AuthenticatedVendorRouteRoute,
   } as any)
+const AuthenticatedVendorFirmRoute = AuthenticatedVendorFirmRouteImport.update({
+  id: '/firm',
+  path: '/firm',
+  getParentRoute: () => AuthenticatedVendorRouteRoute,
+} as any)
 const AuthenticatedVendorProfileRoute =
   AuthenticatedVendorProfileRouteImport.update({
     id: '/profile',
@@ -245,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/client/invoices': typeof AuthenticatedClientInvoicesRoute
   '/client/new': typeof AuthenticatedClientNewRoute
   '/vendor/earnings': typeof AuthenticatedVendorEarningsRoute
+  '/vendor/firm': typeof AuthenticatedVendorFirmRoute
   '/vendor/profile': typeof AuthenticatedVendorProfileRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/client/': typeof AuthenticatedClientIndexRoute
@@ -275,6 +282,7 @@ export interface FileRoutesByTo {
   '/client/invoices': typeof AuthenticatedClientInvoicesRoute
   '/client/new': typeof AuthenticatedClientNewRoute
   '/vendor/earnings': typeof AuthenticatedVendorEarningsRoute
+  '/vendor/firm': typeof AuthenticatedVendorFirmRoute
   '/vendor/profile': typeof AuthenticatedVendorProfileRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/client': typeof AuthenticatedClientIndexRoute
@@ -310,6 +318,7 @@ export interface FileRoutesById {
   '/_authenticated/client/invoices': typeof AuthenticatedClientInvoicesRoute
   '/_authenticated/client/new': typeof AuthenticatedClientNewRoute
   '/_authenticated/vendor/earnings': typeof AuthenticatedVendorEarningsRoute
+  '/_authenticated/vendor/firm': typeof AuthenticatedVendorFirmRoute
   '/_authenticated/vendor/profile': typeof AuthenticatedVendorProfileRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/client/': typeof AuthenticatedClientIndexRoute
@@ -345,6 +354,7 @@ export interface FileRouteTypes {
     | '/client/invoices'
     | '/client/new'
     | '/vendor/earnings'
+    | '/vendor/firm'
     | '/vendor/profile'
     | '/admin/'
     | '/client/'
@@ -375,6 +385,7 @@ export interface FileRouteTypes {
     | '/client/invoices'
     | '/client/new'
     | '/vendor/earnings'
+    | '/vendor/firm'
     | '/vendor/profile'
     | '/admin'
     | '/client'
@@ -409,6 +420,7 @@ export interface FileRouteTypes {
     | '/_authenticated/client/invoices'
     | '/_authenticated/client/new'
     | '/_authenticated/vendor/earnings'
+    | '/_authenticated/vendor/firm'
     | '/_authenticated/vendor/profile'
     | '/_authenticated/admin/'
     | '/_authenticated/client/'
@@ -604,6 +616,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVendorEarningsRouteImport
       parentRoute: typeof AuthenticatedVendorRouteRoute
     }
+    '/_authenticated/vendor/firm': {
+      id: '/_authenticated/vendor/firm'
+      path: '/firm'
+      fullPath: '/vendor/firm'
+      preLoaderRoute: typeof AuthenticatedVendorFirmRouteImport
+      parentRoute: typeof AuthenticatedVendorRouteRoute
+    }
     '/_authenticated/vendor/profile': {
       id: '/_authenticated/vendor/profile'
       path: '/profile'
@@ -719,6 +738,7 @@ const AuthenticatedClientRouteRouteWithChildren =
 
 interface AuthenticatedVendorRouteRouteChildren {
   AuthenticatedVendorEarningsRoute: typeof AuthenticatedVendorEarningsRoute
+  AuthenticatedVendorFirmRoute: typeof AuthenticatedVendorFirmRoute
   AuthenticatedVendorProfileRoute: typeof AuthenticatedVendorProfileRoute
   AuthenticatedVendorIndexRoute: typeof AuthenticatedVendorIndexRoute
   AuthenticatedVendorTasksIdRoute: typeof AuthenticatedVendorTasksIdRoute
@@ -728,6 +748,7 @@ interface AuthenticatedVendorRouteRouteChildren {
 const AuthenticatedVendorRouteRouteChildren: AuthenticatedVendorRouteRouteChildren =
   {
     AuthenticatedVendorEarningsRoute: AuthenticatedVendorEarningsRoute,
+    AuthenticatedVendorFirmRoute: AuthenticatedVendorFirmRoute,
     AuthenticatedVendorProfileRoute: AuthenticatedVendorProfileRoute,
     AuthenticatedVendorIndexRoute: AuthenticatedVendorIndexRoute,
     AuthenticatedVendorTasksIdRoute: AuthenticatedVendorTasksIdRoute,

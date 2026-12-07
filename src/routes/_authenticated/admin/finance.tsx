@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -7,7 +8,7 @@ import { DataTable } from "@/components/app/DataTable";
 import { fmtDate, money } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/finance")({
-  head: () => ({ meta: [{ title: "Invoices & payouts — Company Manager" }] }),
+  head: () => pageMeta("Invoices & payouts", "Invoices & payouts in the Company Manager operations console for professional service delivery."),
   component: Page,
 });
 

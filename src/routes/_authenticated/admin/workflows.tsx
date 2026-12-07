@@ -1,10 +1,11 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader, Panel, StatusPill } from "@/components/app/common";
 import { useRequests } from "@/components/app/RequestsTable";
 import { STATUS_ORDER } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/workflows")({
-  head: () => ({ meta: [{ title: "Workflows — Company Manager" }] }),
+  head: () => pageMeta("Workflows", "Workflows in the Company Manager operations console for professional service delivery."),
   component: Page,
 });
 
