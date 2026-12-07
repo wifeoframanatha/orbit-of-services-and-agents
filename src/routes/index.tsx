@@ -31,7 +31,8 @@ const services = ["Accounting & bookkeeping", "GST registration & returns", "Inc
 function Landing() {
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b bg-card">
+      <header className="sticky top-0 z-20 border-b bg-card/90 backdrop-blur">
+        <div aria-hidden className="brand-stripe h-[3px]" />
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
           <LogoMark />
           <span className="text-[15px] font-semibold tracking-tight">{APP_NAME}</span>
@@ -41,7 +42,7 @@ function Landing() {
           </div>
         </div>
       </header>
-      <section className="border-b bg-card">
+      <section className="hero-glow border-b bg-card">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-20">
           <div>
             <div className="mb-3 inline-flex items-center gap-2 rounded-sm border bg-accent px-2 py-0.5 text-[12px] font-medium text-accent-foreground">Professional services, operated end to end</div>
@@ -76,9 +77,9 @@ function Landing() {
       <section className="mx-auto max-w-6xl px-4 py-14">
         <h2 className="text-xl font-semibold tracking-tight">Everything a services firm needs, organised as applications</h2>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {modules.map((m) => (
-            <div key={m.title} className="rounded-md border bg-card p-4 shadow-panel">
-              <m.icon className="size-5 text-primary" />
+          {modules.map((m, idx) => (
+            <div key={m.title} className="lift rounded-md border bg-card p-4 shadow-panel">
+              <span className={`grid size-10 place-items-center rounded-lg text-white shadow-sm ${["bg-zoho-blue","bg-zoho-green","bg-zoho-red","bg-zoho-yellow"][idx % 4]}`}><m.icon className="size-5" /></span>
               <div className="mt-2 text-[14px] font-semibold">{m.title}</div>
               <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{m.text}</p>
             </div>

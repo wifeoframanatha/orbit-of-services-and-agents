@@ -78,7 +78,7 @@ function SidebarNav({ ws, collapsed, path, onNavigate }: { ws: Workspace; collap
                             )}
                           >
                             {active && <span className="absolute inset-y-1 left-0 w-0.5 rounded-full bg-sidebar-primary" />}
-                            <i.icon className={cn("size-4 shrink-0", active && "text-sidebar-primary")} />
+                            <span className={cn("grid size-6 shrink-0 place-items-center rounded-[5px] text-white shadow-sm transition-transform", ZOHO_TILES[(i.label.length + i.to.length) % 4], active && "scale-105 ring-2 ring-white/20")}><i.icon className="size-3.5" /></span>
                             {!collapsed && <span className="truncate">{i.label}</span>}
                           </Link>
                         </li>
@@ -94,6 +94,8 @@ function SidebarNav({ ws, collapsed, path, onNavigate }: { ws: Workspace; collap
     </nav>
   );
 }
+
+const ZOHO_TILES = ["bg-zoho-blue","bg-zoho-green","bg-zoho-red","bg-zoho-yellow"];
 
 function WorkspaceSwitcher({ ws, collapsed }: { ws: Workspace; collapsed: boolean }) {
   const { data: me } = useMe();

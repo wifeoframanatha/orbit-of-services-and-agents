@@ -42,9 +42,9 @@ export function PageHeader({ title, description, actions, children }: { title: s
 
 export function Panel({ title, actions, children, className, bodyClassName }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; bodyClassName?: string }) {
   return (
-    <section className={cn("rounded-md border bg-card shadow-panel", className)}>
+    <section className={cn("overflow-hidden rounded-md border bg-card shadow-panel", className)}>
       {(title || actions) && (
-        <header className="flex items-center justify-between gap-2 border-b px-3 py-2">
+        <header className="flex items-center justify-between gap-2 border-b bg-muted/40 px-3 py-2">
           <h2 className="min-w-0 truncate text-[13px] font-semibold text-foreground">{title}</h2>
           {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
         </header>
@@ -54,10 +54,13 @@ export function Panel({ title, actions, children, className, bodyClassName }: { 
   );
 }
 
+const statBar: Record<Tone, string> = { neutral: "bg-muted-foreground/40", info: "bg-info", warning: "bg-warning", success: "bg-success", danger: "bg-destructive", primary: "bg-primary" };
+
 export function Stat({ label, value, hint, icon, tone = "primary" }: { label: string; value: ReactNode; hint?: ReactNode; icon?: ReactNode; tone?: Tone }) {
   return (
-    <div className="flex items-start gap-3 rounded-md border bg-card px-3 py-2.5 shadow-panel">
-      {icon && <div className={cn("grid size-8 shrink-0 place-items-center rounded-md border", toneClass[tone])}>{icon}</div>}
+    <div className="lift relative flex items-start gap-3 overflow-hidden rounded-md border bg-card px-3 py-3 shadow-panel">
+      <span aria-hidden className={cn("absolute inset-y-0 left-0 w-1", statBar[tone])} />
+      {icon && <div className={cn("grid size-9 shrink-0 place-items-center rounded-full border", toneClass[tone])}>{icon}</div>}
       <div className="min-w-0">
         <div className="truncate text-[11.5px] font-medium uppercase tracking-wide text-muted-foreground">{label}</div>
         <div className="text-lg font-semibold leading-tight text-foreground tabular-nums">{value}</div>
