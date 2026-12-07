@@ -308,7 +308,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-12 items-center gap-2 border-b bg-topbar px-2 sm:px-3">
+        <header className="sticky top-0 z-30 flex h-12 items-center gap-2 border-b bg-topbar px-2 shadow-panel sm:px-3">
+          <span aria-hidden className="brand-stripe absolute inset-x-0 top-0 h-[3px]" />
           <Button variant="ghost" size="icon" className="size-8 md:hidden" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu className="size-4" /></Button>
           <AppSwitcher ws={ws} />
           <div className="hidden min-w-0 sm:block"><Breadcrumbs ws={ws} path={path} /></div>
